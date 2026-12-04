@@ -21,12 +21,13 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
 
       - name: Install mdbook-katex
-        run: cargo install mdbook-katex
+        run: cargo install mdbook-katex --version 0.9.4
 
       - name: Install mdbook
         run: |
-          tag=$(curl -sSL https://api.github.com/repos/rust-lang/mdbook/releases/latest | jq -r .tag_name)
-          curl -sSL "https://github.com/rust-lang/mdbook/releases/download/${tag}/mdbook-${tag}-x86_64-unknown-linux-gnu.tar.gz" | tar -xz --directory=/usr/local/bin
+          version=0.4.52
+          curl -sSL "https://github.com/rust-lang/mdbook/releases/download/v${version}/mdbook-v${version}-x86_64-unknown-linux-gnu.tar.gz" | tar -xz --directory=/usr/local/bin
+          mdbook --version
 
       - name: Build
         run: mdbook build
