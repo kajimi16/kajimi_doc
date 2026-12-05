@@ -26,3 +26,4 @@
   - [大学物理下](./school/2A_phicics/end/错题.md)
   - [离散数学](./school/2A_lisan/错题.md)
     - [定义合集](./school/2A_lisan/公式.md)
+  - [软件构造](./school/2A_java/错题.md)
