@@ -1,10 +1,20 @@
 [book]
 authors = ["kajimi"]
-language = "en"
+language = "zh-CN"
 src = "src"
 title = "KAJIMI_BOOK"
+description = "卡基米的个人学习笔记与博客（算法、CSAPP、计算机网络、Rust 与课程复习）"
 
 [output.html]
-additional-js = ["theme/giscus.js"]
+git-repository-url = "https://github.com/kajimi16/kajimi_doc"
+edit-url-template = "https://github.com/kajimi16/kajimi_doc/edit/main/{path}"
+site-url = "/"
+additional-css = ["theme/custom.css"]
+additional-js = ["theme/giscus.js", "theme/enhance.js"]
+
+[output.html.fold]
+enable = true
+level = 1
+
 [preprocessor.katex]
 after = ["links"]

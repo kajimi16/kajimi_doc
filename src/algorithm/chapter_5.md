@@ -27,12 +27,12 @@
 ##### priority_queue优先级的设置
 `priority_queue<int, vector<int>, less<int> >q`
 数据类型 vector<数据类型> 大/小<数据类型>
-```
+```cpp
 // 不能重载>
 struct fruit{
     string name;
     int price;
-    friend bool operator < (fruit f1, frrit f2){
+    friend bool operator < (fruit f1, fruit f2){
         return f1.price < f2.price; //把大的浮上去
     }
 };

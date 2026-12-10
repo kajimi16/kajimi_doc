@@ -32,7 +32,7 @@ scanf会自动跳过空白符（除了%c）
 ### getchar putchar
 `ch = getchar()` 会捕捉\n
 `putchar(ch)`    输出单个字符
-### typrdef
+### typedef
 `typedef 一长串 名字`
 ### cmath
 大部分cmath传入和传出的都是double

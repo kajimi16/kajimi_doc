@@ -3,7 +3,7 @@
 ### 最大公约数 最小公倍数
 ##### 欧几里得算法（辗转相除法）
 `gcd(a,b)=gcd(b, a%b);`
-b==0时return b;
+b==0时return a;
 最小公倍数 = a / gcd * b;
 ### 分数
 用 struct 存 up分子 down分母
