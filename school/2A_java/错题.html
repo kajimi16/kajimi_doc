@@ -1,0 +1,294 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>软件构造 - KAJIMI_BOOK</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="卡基米的个人学习笔记与博客（算法、CSAPP、计算机网络、Rust 与课程复习）">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon.svg">
+        <link rel="shortcut icon" href="../../favicon.png">
+        <link rel="stylesheet" href="../../css/variables.css">
+        <link rel="stylesheet" href="../../css/general.css">
+        <link rel="stylesheet" href="../../css/chrome.css">
+        <link rel="stylesheet" href="../../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../../theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">KAJIMI_BOOK</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/kajimi16/kajimi_doc" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+                        <a href="https://github.com/kajimi16/kajimi_doc/edit/main/src/school/2A_java/错题.md" title="Suggest an edit" aria-label="Suggest an edit" rel="edit">
+                            <i id="git-edit-button" class="fa fa-edit"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="软件构造"><a class="header" href="#软件构造">软件构造</a></h1>
+<p><img src="QQ_1780744744230.webp" alt="alt text" />
+正确答案D</p>
+<p><img src="QQ_1780744968760.webp" alt="alt text" />
+<img src="QQ_1780744982812.webp" alt="alt text" /></p>
+<p><img src="QQ_1780745068378.webp" alt="alt text" />
+<img src="QQ_1780745079347.webp" alt="alt text" /></p>
+<p><img src="QQ_1780745184474.webp" alt="alt text" />
+<img src="QQ_1780745195839.webp" alt="alt text" /></p>
+<p><img src="QQ_1780745217056.webp" alt="alt text" />
+<img src="QQ_1780745225456.webp" alt="alt text" /></p>
+<p><img src="QQ_1780745298791.webp" alt="alt text" />
+<img src="QQ_1780745304755.webp" alt="alt text" /></p>
+<p><img src="QQ_1780745351808.webp" alt="alt text" />
+<img src="QQ_1780745366214.webp" alt="alt text" /></p>
+<p><img src="QQ_1780745615624.webp" alt="alt text" />
+<img src="QQ_1780745629299.webp" alt="alt text" /></p>
+<p><img src="QQ_1780745844537.webp" alt="alt text" />
+<img src="QQ_1780745838113.webp" alt="alt text" /></p>
+<p><img src="QQ_1780745908782.webp" alt="alt text" />
+<img src="QQ_1780745924240.webp" alt="alt text" />
+<img src="QQ_1780745959565.webp" alt=" " /></p>
+<p><img src="QQ_1780746024826.webp" alt="alt text" />
+<img src="QQ_1780746033027.webp" alt="alt text" /></p>
+<p><img src="QQ_1780746308959.webp" alt="alt text" />
+<img src="QQ_1780746317816.webp" alt="alt text" /></p>
+<p><img src="QQ_1780746676930.webp" alt="alt text" />
+<img src="QQ_1780746683450.webp" alt="alt text" />
+<img src="QQ_1780746734649.webp" alt="alt text" />
+<img src="QQ_1780746746650.webp" alt="alt text" />
+<img src="QQ_1780746786118.webp" alt="alt text" />
+<img src="QQ_1780746856163.webp" alt="alt text" /></p>
+<h2 id="2025年深圳软件构造"><a class="header" href="#2025年深圳软件构造">2025年深圳软件构造</a></h2>
+<p><img src="QQ_1780753706896.webp" alt="alt text" />
+<img src="QQ_1780753775346.webp" alt="alt text" /></p>
+<p><img src="QQ_1780754068395.webp" alt="alt text" />
+<img src="QQ_1780754058249.webp" alt="alt text" /></p>
+<p><img src="QQ_1780754354474.webp" alt="alt text" />
+<img src="QQ_1780754346612.webp" alt="alt text" /></p>
+<p><img src="QQ_1780754367644.webp" alt="alt text" />
+<img src="QQ_1780754375474.webp" alt="alt text" />
+<img src="QQ_1780754455092.webp" alt="alt text" /></p>
+<p><img src="QQ_1780754462240.webp" alt="alt text" />
+<img src="QQ_1780754493244.webp" alt="alt text" /></p>
+<p><img src="QQ_1780754555262.webp" alt="alt text" />
+<img src="QQ_1780754756507.webp" alt="alt text" /></p>
+<p><img src="QQ_1780754861176.webp" alt="alt text" />
+<img src="QQ_1780754868004.webp" alt="alt text" />
+<img src="QQ_1780755003153.webp" alt="alt text" /></p>
+<p><img src="QQ_1780755127189.webp" alt="alt text" />
+<img src="QQ_1780755096768.webp" alt="alt text" />
+<img src="QQ_1780755139174.webp" alt="alt text" />
+<img src="QQ_1780755386947.webp" alt="alt text" />
+<img src="QQ_1780755571513.webp" alt="alt text" /></p>
+<p><img src="QQ_1780755595670.webp" alt="alt text" />
+<img src="image.webp" alt="alt text" /></p>
+<p><img src="QQ_1780756030234.webp" alt="alt text" />
+<img src="image-1.webp" alt="alt text" /></p>
+<p><img src="QQ_1780756225461.webp" alt="alt text" />
+<img src="QQ_1780756357883.webp" alt="alt text" /></p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../school/2A_lisan/公式/ch18.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../school/2A_lisan/公式/ch18.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr.min.js"></script>
+        <script src="../../mark.min.js"></script>
+        <script src="../../searcher.js"></script>
+
+        <script src="../../clipboard.min.js"></script>
+        <script src="../../highlight.js"></script>
+        <script src="../../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../theme/giscus.js"></script>
+        <script src="../../theme/enhance.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

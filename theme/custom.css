@@ -1,0 +1,71 @@
+/* 优化中文字体回退与阅读排版 */
+body {
+  font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+
+/* 正文图片自适应与交互提示 */
+#content main img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  display: block;
+  margin: 0.75rem 0;
+}
+
+#content main img.zoomable-img {
+  cursor: zoom-in;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#content main img.zoomable-img:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+
+/* 评论区容器 */
+.giscus-wrapper {
+  margin-top: 2.5rem;
+}
+
+.giscus-divider {
+  margin-bottom: 1.5rem;
+  opacity: 0.4;
+}
+
+/* 图片点击放大灯箱 */
+html.lightbox-lock {
+  overflow: hidden;
+}
+
+#img-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.84);
+  backdrop-filter: blur(2px);
+  cursor: zoom-out;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+#img-lightbox[hidden] {
+  display: none;
+}
+
+#img-lightbox.is-open {
+  opacity: 1;
+}
+
+#img-lightbox img {
+  max-width: 94vw;
+  max-height: 92vh;
+  width: auto;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  object-fit: contain;
+}
